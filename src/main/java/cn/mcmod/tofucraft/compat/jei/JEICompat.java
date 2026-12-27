@@ -11,6 +11,7 @@ import cn.mcmod.tofucraft.inventory.ContainerTFAggregator;
 import cn.mcmod.tofucraft.inventory.ContainerTFCompressor;
 import cn.mcmod.tofucraft.inventory.ContainerTFCrasher;
 import cn.mcmod.tofucraft.inventory.ContainerTFOven;
+import cn.mcmod.tofucraft.item.ItemLoader;
 import mezz.jei.api.IJeiHelpers;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.IModRegistry;
@@ -32,6 +33,13 @@ public class JEICompat implements IModPlugin {
 		registry.addRecipes(CompressorRecipeMaker.getRecipes(jeiHelpers),"tofucraft.compressor");
 		registry.addRecipes(AggregatorRecipeMaker.getRecipes(jeiHelpers),"tofucraft.aggregator");
 		registry.addRecipes(AdvancedAggregatorRecipeMaker.getRecipes(jeiHelpers),"tofucraft.advanced_aggregator");
+		registry.addRecipes(TofuInfoRecipeMaker.getFermentationRecipes(), InfoCategory.UID_FERMENTATION);
+		registry.addRecipes(TofuInfoRecipeMaker.getSaltMakingRecipes(), InfoCategory.UID_SALT_MAKING);
+		registry.addRecipes(TofuInfoRecipeMaker.getTofuBreakingRecipes(), InfoCategory.UID_TOFU_BREAKING);
+		registry.addRecipes(TofuInfoRecipeMaker.getWorldInteractionRecipes(), InfoCategory.UID_WORLD_INTERACTION);
+		registry.addRecipes(TofuInfoRecipeMaker.getBitternRecipes(), InfoCategory.UID_BITTERN);
+		registry.addRecipes(TofuInfoRecipeMaker.getHardenRecipes(), InfoCategory.UID_HARDEN);
+		registry.addRecipes(TfFuelRecipeMaker.getRecipes(), CategoryTfFuel.UID);
 
 		registry.addRecipeClickArea(GuiTFCrasher.class, 68,15, 28, 17,"tofucraft.crusher");
 		registry.addRecipeClickArea(GuiTFCompressor.class, 68,15, 28, 17,"tofucraft.compressor");
@@ -50,6 +58,18 @@ public class JEICompat implements IModPlugin {
 		registry.addRecipeCatalyst(new ItemStack(BlockLoader.TFAGGREGATOR),"tofucraft.aggregator");
 		registry.addRecipeCatalyst(new ItemStack(BlockLoader.TFAdvancedAGGREGATOR),"tofucraft.advanced_aggregator");
 		registry.addRecipeCatalyst(new ItemStack(BlockLoader.TFOVEN),VanillaRecipeCategoryUid.SMELTING);
+
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.MISOBARREL), InfoCategory.UID_FERMENTATION);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.MISOTOFUBARREL), InfoCategory.UID_FERMENTATION);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.DOUBANJIANGBARREL), InfoCategory.UID_FERMENTATION);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.NATTO), InfoCategory.UID_FERMENTATION);
+		registry.addRecipeCatalyst(new ItemStack(ItemLoader.koujiBase), InfoCategory.UID_FERMENTATION);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.SALTFURNACE), InfoCategory.UID_SALT_MAKING);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.SALTPAN), InfoCategory.UID_SALT_MAKING);
+		registry.addRecipeCatalyst(new ItemStack(ItemLoader.nigari), InfoCategory.UID_BITTERN);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.MOMENTOFU), InfoCategory.UID_HARDEN);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.ISHITOFU), InfoCategory.UID_HARDEN);
+		registry.addRecipeCatalyst(new ItemStack(BlockLoader.TOFUSTORAGEMACHINE), CategoryTfFuel.UID);
 	}
 	
 	public void registerCategories(IRecipeCategoryRegistration registry) {
@@ -58,6 +78,19 @@ public class JEICompat implements IModPlugin {
 				new CategoryCompressor(registry.getJeiHelpers().getGuiHelper()),
 				new CategoryAggregator(registry.getJeiHelpers().getGuiHelper()),
 				new CategoryAdvancedAggregator(registry.getJeiHelpers().getGuiHelper()),
+				new InfoCategory(registry.getJeiHelpers().getGuiHelper(), InfoCategory.UID_FERMENTATION,
+						new ItemStack(BlockLoader.MISOBARREL)),
+				new InfoCategory(registry.getJeiHelpers().getGuiHelper(), InfoCategory.UID_SALT_MAKING,
+						new ItemStack(BlockLoader.SALTFURNACE)),
+				new InfoCategory(registry.getJeiHelpers().getGuiHelper(), InfoCategory.UID_TOFU_BREAKING,
+						new ItemStack(BlockLoader.KINUTOFU)),
+				new InfoCategory(registry.getJeiHelpers().getGuiHelper(), InfoCategory.UID_WORLD_INTERACTION,
+						new ItemStack(ItemLoader.material, 1, 32)),
+				new InfoCategory(registry.getJeiHelpers().getGuiHelper(), InfoCategory.UID_BITTERN,
+						new ItemStack(ItemLoader.nigari)),
+				new InfoCategory(registry.getJeiHelpers().getGuiHelper(), InfoCategory.UID_HARDEN,
+						new ItemStack(BlockLoader.ISHITOFU)),
+				new CategoryTfFuel(registry.getJeiHelpers().getGuiHelper()),
 		}
 	);
 		

@@ -167,6 +167,33 @@ return new ActionResult<ItemStack>(EnumActionResult.PASS, playerIn.getHeldItem(h
 
 `gradlew build` 通过；本轮版本号以 `gradle.properties` 为准。未启动游戏实机验证。
 
+## 新增：1.12.2 版 JEI 补充分类
+
+按照 [lingmu0/jei-tofucraft](https://github.com/lingmu0/jei-tofucraft) 的思路，为 1.12.2 补 JEI 信息分类；
+数据全部按本仓库 1.12.2 的实际实现重写，不照搬它的 1.20.1 配方与数值。新增 7 个分类（UID 均为 `tofucraft.*`）：
+
+- `tofucraft.fermentation` 发酵与熟成（6 条）：味噌桶、味噌豆腐桶、豆瓣酱桶、纳豆床、豆曲；
+  1.12.2 的成熟味噌桶破坏是 6 味噌 + 空木桶，豆曲是在背包等 18000 刻（不是新版的 2400 刻）。
+- `tofucraft.salt_making` 制盐与卤水（3 条）：盐炉需要上方装水的炼药锅、每格水 200 刻产 2 盐 + 20mB 盐卤，
+  卤水罐容量 120mB；盐盘每格水晒干先得 1 盐，再瓶取 1 盐卤。
+- `tofucraft.tofu_breaking` 豆腐块挖掘拆分（11 条）：按 `BlockTofuBase.quantityDropped` 返回 4 个；精准采集保留整块。
+- `tofucraft.world_interaction` 世界内特殊获取（7 条）：嫩豆腐低温冻结成冻豆腐、火/岩浆上方结豆皮、豆渣副产物、
+  未成熟大豆收毛豆、豆腐牛挤豆浆、毛豆箭处理史莱姆、羊毛上种豆芽。热源只用下方 2 格内的火/岩浆（3~4 格只有 heat=1，不会生成豆皮）。
+- `tofucraft.bittern` 豆浆凝固（3 条）：盐卤右键三种豆浆源，分别得到嫩豆腐/地狱豆腐/毛豆豆腐并返还玻璃瓶。
+- `tofucraft.harden` 豆腐压制（2 条）：木棉豆腐压成石豆腐、石豆腐压成钢豆腐。
+- `tofucraft.tf_fuel` TF 能量燃料（从 `TofuEnergyMap` 动态读取 19 个物品 + 2 个流体条目）。
+  1.12.2 的流体键带消耗量，必须用 `getKey().getAmount()` 显示；`SOYMILKHELL` 是 70mB -> 200 TF，
+  不能像新版插件那样把 `entry.getValue()` 当成 mB。
+
+未加 `soymilk_cauldron`（1.12.2 没有炼药锅干酪物品/流程）和 `tofu_work_station`（1.12.2 的 `BlockTofuStation`
+只有朝向属性，是纯装饰方块，没有 TileEntity、GUI 或配方工厂）；也没有可套用的 `Bittern/Harden/TofuPot/TFRecipe`
+新版 Mixin 目标，1.12.2 没这些 JEI 分类。需要读取燃料表时给 `TofuEnergyMap` 新增了
+`getRecipes()` / `getFluidRecipes()` 只读视图（不启用 mixin）。
+
+实现：新增 `InfoRecipe`、`InfoCategory`、`TofuInfoRecipeMaker`、`TfFuelRecipe`、`TfFuelRecipeMaker`、
+`CategoryTfFuel`，并在 `JEICompat` 注册。语言键用 `jei.tofucraft.category.*` / `jei.tofucraft.*`，
+en_us / zh_cn / ja_jp / zh_tw 各 29 条。`gradlew build` 通过；尚未启动客户端检查实际排版。
+
 ## 构建（Cleanroom ForgeDevEnv）
 
 构建已按 [CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv) 模板替换掉旧的 ForgeGradle 2.3 + Gradle 4.8.1：

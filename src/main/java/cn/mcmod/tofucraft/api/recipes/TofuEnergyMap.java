@@ -5,6 +5,7 @@ import cn.mcmod.tofucraft.item.ItemLoader;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -49,5 +50,13 @@ public class TofuEnergyMap {
                 return rep;
         }
         return null;
+    }
+
+    public static Map<ItemStack, Integer> getRecipes() {
+        return Collections.unmodifiableMap(recipes);
+    }
+
+    public static Map<FluidStack, Integer> getFluidRecipes() {
+        return Collections.unmodifiableMap(fluidRecipes);
     }
 }
