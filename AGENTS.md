@@ -124,6 +124,27 @@ mod 的显示名改为 `TofuCraftReloaded - Unofficial`：
 验证：`gradlew build` 通过；产物 `mcmod.info` 与 `TofuMain.NAME` 都是新显示名，`ItemLoader.class` 只引用新的
 `mmlib/item/info/FoodInfo` 路径；**还没有启动游戏实机验证**。
 
+## 修复：盐卤右键空气时客户端假消失
+
+`ItemNigari.onItemRightClick` 在客户端 `worldIn.isRemote` 分支原来写的是：
+
+```java
+return new ActionResult<ItemStack>(EnumActionResult.PASS, ItemStack.EMPTY);
+```
+
+1.12.2 的 `PlayerControllerMP.processRightClick` 只要返回的 `ItemStack` 不是原对象或数量变了，就会执行
+`player.setHeldItem(hand, itemstack1)`（`EnumActionResult.PASS` 也一样）。所以客户端按下右键后本地手持槽被设成空；
+服务端没有消耗盐卤，之后同步/丢弃又会把真 item 显示回来，看起来像「右键空气消失，按 Q 又回来」。
+
+现在客户端分支返回当前手持的盐卤，保持原对象、原数量：
+
+```java
+return new ActionResult<ItemStack>(EnumActionResult.PASS, playerIn.getHeldItem(handIn));
+```
+
+服务端逻辑没变：只有命中豆浆类流体（`BlockLoader.SOYMILK` / `SOYMILKHELL` / `ZUNDASOYMILK`）才把该方块换成对应的豆腐块；
+生存模式消耗 1 个盐卤并返回玻璃瓶。`gradlew build` 通过，未启动游戏实机验证。
+
 ## 构建（Cleanroom ForgeDevEnv）
 
 构建已按 [CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv) 模板替换掉旧的 ForgeGradle 2.3 + Gradle 4.8.1：

@@ -25,7 +25,7 @@ public class ItemNigari extends Item {
 	@Override
 	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
 		if (worldIn.isRemote)
-			return new ActionResult<ItemStack>(EnumActionResult.PASS, ItemStack.EMPTY);
+			return new ActionResult<ItemStack>(EnumActionResult.PASS, playerIn.getHeldItem(handIn));
 		RayTraceResult var4 = this.rayTrace(worldIn, playerIn, true);
 		ItemStack itemStackIn = playerIn.getHeldItem(handIn);
 
