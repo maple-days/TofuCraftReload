@@ -7,6 +7,7 @@ import net.minecraft.block.BlockBush;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
@@ -23,6 +24,16 @@ public class BlockLeek extends BlockBush {
         setCreativeTab(CommonProxy.tab);
         this.setSoundType(SoundType.PLANT);
         this.setTranslationKey("blockleek");
+    }
+
+    /**
+     * The block item only has metadata 0. The default implementation reuses
+     * damageDropped() (16 here, for the leek item) as the picked stack's
+     * metadata, which then has no item model.
+     */
+    @Override
+    public ItemStack getItem(World worldIn, BlockPos pos, IBlockState state) {
+        return new ItemStack(Item.getItemFromBlock(this), 1, 0);
     }
 
 
