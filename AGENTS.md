@@ -97,6 +97,33 @@ SpotBugs 剩余的两条 high 级别 NP 提示是 `BiomeProviderTofu.getBiome(Bl
 
 验证：196 个配方 JSON 全部可解析，`recipes/` 中不再有 `tofucraft:dashi`，`gradlew build` 通过。没有启动游戏实机验证。
 
+## 修复：MMLib 2.3.0 启动崩溃与 mod 显示名
+
+MapleTest 运行时装的是 `MMLib-2.3.0.jar`。该版本的 `FoodInfo` 已从
+`cn.mcmod_mmf.mmlib.item.food.FoodInfo` 移到 `cn.mcmod_mmf.mmlib.item.info.FoodInfo`，
+而 fork 之前仍用仓库里的 MMLib 1.5.0 编译，启动时报：
+
+```
+NoClassDefFoundError: cn/mcmod_mmf/mmlib/item/food/FoodInfo
+    at cn.mcmod.tofucraft.item.ItemLoader.<clinit>(ItemLoader.java:43)
+```
+
+已改为用 [MMLib 2.3.0](https://github.com/0999312/MMLib/tree/1.12.2) 编译：
+`libs/MMLib-2.3.0.jar` 通过 `rfg.deobf(project.files(...))` 进入 `implementation`，并更新 `ItemLoader` 的 `FoodInfo` import。
+`@Mod` 的依赖下限同步改为 `required-after:mm_lib@[2.3.0,)`。
+MMLib 2.3.0 的类还引用了几个可选 API，所以另外把 MMLib 1.12.2 分支自带的
+`ToughAsNails-1.12.2-3.1.0.141-universal-deobf.jar`、`Pam's+HarvestCraft+1.12.2zg-deobf.jar`
+以及之前已随仓库携带的 `TerraFirmaCraft-MC1.12.2-1.0.6.133-deobf.jar` 作为 `compileOnly`；
+它们不打包、也不要求玩家安装。
+
+mod 的显示名改为 `TofuCraftReloaded - Unofficial`：
+`gradle.properties` 的 `mod_name` 和生成的 `Tags.MOD_NAME` 控制 `mcmod.info` 的 `name` 与 `TofuMain.NAME`，
+这样 FML 的 mod 列表名和 `mcmod.info` 一致。`mod_id`（`tofucraft`）和 `archive_name`（`TofuCraftReload`）保持不变。
+`TofuMain.VERSION` / `TofuMain.NAME` 现在都取自生成的 `Tags` 类，不要再写死字面量。
+
+验证：`gradlew build` 通过；产物 `mcmod.info` 与 `TofuMain.NAME` 都是新显示名，`ItemLoader.class` 只引用新的
+`mmlib/item/info/FoodInfo` 路径；**还没有启动游戏实机验证**。
+
 ## 构建（Cleanroom ForgeDevEnv）
 
 构建已按 [CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv) 模板替换掉旧的 ForgeGradle 2.3 + Gradle 4.8.1：
@@ -171,9 +198,9 @@ $env:JAVA_HOME = 'C:\Program Files\Java\azul-25.0.2'
 - Tinkers' Construct `1.12.2-2.12.0.157`：来自 Progwml6 Maven。
 - Mantle `1.12-1.3.3.55`：`curse.maven:mantle-74924:2713386`，走模板已有的 CleanroomMC CurseMaven 仓库。
 - CraftTweaker `1.12-4.1.20.718`：来自 BlameJared Maven，POM 会带出 API 与 ZenScript。
-- `libs/MMLib-1.5.0-deobf.jar`：`TofuMain` 声明 `required-after:mm_lib@[1.5.0,)`，作为 `implementation`。
+- `libs/MMLib-2.3.0.jar`：`implementation`，经 `rfg.deobf(project.files(...))` 去混淆；`TofuMain` 声明 `required-after:mm_lib@[2.3.0,)`。
+- MMLib 2.3.0 的 API 依赖（`TerraFirmaCraft-MC1.12.2-1.0.6.133-deobf.jar`、`ToughAsNails-1.12.2-3.1.0.141-universal-deobf.jar`、`Pam's+HarvestCraft+1.12.2zg-deobf.jar`）：只是可选 API 的 `compileOnly`，不打包也不要求玩家安装。
 - `libs/SlashBlade-mc1.12-r28-deobf.jar`：可选兼容，作为 `compileOnly`。
-- `libs/TerraFirmaCraft-MC1.12.2-1.0.6.133-deobf.jar` 是上游随仓库带的文件；当前源码没有直接引用 TFC API，Gradle 没有把它加入 classpath。
 
 旧的 `jei-integration` 依赖在源码里没有引用，迁移时没有保留。
 

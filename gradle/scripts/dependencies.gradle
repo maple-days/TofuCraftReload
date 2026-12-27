@@ -119,6 +119,10 @@ dependencies {
 
     // MMLib is a required dependency; SlashBlade is optional.
     // Both jars are committed deobfuscated libraries in this repository's libs/ directory.
-    implementation files('libs/MMLib-1.5.0-deobf.jar')
+    implementation rfg.deobf(project.files('libs/MMLib-2.3.0.jar'))
+    // API-only dependencies referenced by MMLib's optional TFC, Tough As Nails and HarvestCraft hooks.
+    compileOnly files('libs/TerraFirmaCraft-MC1.12.2-1.0.6.133-deobf.jar')
+    compileOnly files('libs/ToughAsNails-1.12.2-3.1.0.141-universal-deobf.jar')
+    compileOnly files("libs/Pam's+HarvestCraft+1.12.2zg-deobf.jar")
     compileOnly files('libs/SlashBlade-mc1.12-r28-deobf.jar')
 }

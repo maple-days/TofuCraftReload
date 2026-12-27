@@ -39,10 +39,10 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.registries.IForgeRegistry;
 import org.apache.logging.log4j.Logger;
 //@[1.3.0,)
-@Mod(modid = TofuMain.MODID, name = TofuMain.NAME, version = TofuMain.VERSION, dependencies = "before:tconstruct;required-after:mm_lib@[1.5.0,);")
+@Mod(modid = TofuMain.MODID, name = TofuMain.NAME, version = TofuMain.VERSION, dependencies = "before:tconstruct;required-after:mm_lib@[2.3.0,);")
 public class TofuMain {
     public static final String MODID = "tofucraft";
-    public static final String NAME = "TofuCraftReload";
+    public static final String NAME = Tags.MOD_NAME;
     public static final String VERSION = Tags.VERSION;
 
     @Instance(TofuMain.MODID)
