@@ -33,7 +33,7 @@ public class BlockSoyMilk extends BlockFluidClassic {
 
 
     @Override
-    public void onEntityCollidedWithBlock(World par1World, BlockPos pos, IBlockState state, Entity par5Entity)
+    public void onEntityCollision(World par1World, BlockPos pos, IBlockState state, Entity par5Entity)
     {
         if (!par1World.isRemote)
         {

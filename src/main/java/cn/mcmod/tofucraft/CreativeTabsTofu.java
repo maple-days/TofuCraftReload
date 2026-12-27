@@ -12,7 +12,7 @@ public class CreativeTabsTofu extends CreativeTabs {
 	}
 
 	@Override
-	public ItemStack getTabIconItem() {
+	public ItemStack createIcon() {
 		// TODO Auto-generated method stub
 		return new ItemStack(ItemLoader.tofu_food,1,0);
 	}

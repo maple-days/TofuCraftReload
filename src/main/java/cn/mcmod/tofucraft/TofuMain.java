@@ -43,7 +43,7 @@ import org.apache.logging.log4j.Logger;
 public class TofuMain {
     public static final String MODID = "tofucraft";
     public static final String NAME = "TofuCraftReload";
-    public static final String VERSION = "@version@";
+    public static final String VERSION = Tags.VERSION;
 
     @Instance(TofuMain.MODID)
     public static TofuMain instance;

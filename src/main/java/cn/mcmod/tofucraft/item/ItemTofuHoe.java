@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 public class ItemTofuHoe extends ItemHoe {
     public ItemTofuHoe() {
         super(ToolMaterial.IRON);
-        this.setUnlocalizedName(TofuMain.MODID + "." + "tofuhoe");
+        this.setTranslationKey(TofuMain.MODID + "." + "tofuhoe");
     }
 
     @Override

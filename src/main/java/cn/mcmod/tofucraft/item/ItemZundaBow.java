@@ -24,7 +24,7 @@ public class ItemZundaBow extends ItemBow {
 
     public ItemZundaBow() {
         this.maxStackSize = 1;
-        this.setUnlocalizedName(TofuMain.MODID+"."+"zundabow");
+        this.setTranslationKey(TofuMain.MODID+"."+"zundabow");
         this.setMaxDamage(420);
         this.addPropertyOverride(new ResourceLocation("pull"), new IItemPropertyGetter()
         {

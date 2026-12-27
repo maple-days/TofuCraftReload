@@ -15,7 +15,7 @@ import java.util.List;
 public class ItemAnninApple extends ItemFood {
     public ItemAnninApple() {
         super(5,0.3F,false);
-        this.setUnlocalizedName(TofuMain.MODID + "." + "annin_apple");
+        this.setTranslationKey(TofuMain.MODID + "." + "annin_apple");
     }
 
     @SideOnly(Side.CLIENT)

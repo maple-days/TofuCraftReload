@@ -22,7 +22,7 @@ public class BlockLeek extends BlockBush {
         super();
         setCreativeTab(CommonProxy.tab);
         this.setSoundType(SoundType.PLANT);
-        this.setUnlocalizedName("blockleek");
+        this.setTranslationKey("blockleek");
     }
 
 

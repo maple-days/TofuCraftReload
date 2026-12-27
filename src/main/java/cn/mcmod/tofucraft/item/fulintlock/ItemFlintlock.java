@@ -10,7 +10,7 @@ public class ItemFlintlock extends Item {
 
     public ItemFlintlock() {
         super();
-        setUnlocalizedName(TofuMain.MODID + "." + "fulintlock");
+        setTranslationKey(TofuMain.MODID + "." + "fulintlock");
         setMaxStackSize(1);
         setMaxDamage(200);
 //        this.addPropertyOverride(new ResourceLocation("state"), new IItemPropertyGetter() {

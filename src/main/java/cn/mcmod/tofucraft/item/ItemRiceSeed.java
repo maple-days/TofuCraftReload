@@ -25,7 +25,7 @@ import net.minecraftforge.common.IPlantable;
 
 public class ItemRiceSeed extends Item implements IPlantable {
     public ItemRiceSeed(){
-        this.setUnlocalizedName(TofuMain.MODID+"."+"seeds_rice");
+        this.setTranslationKey(TofuMain.MODID+"."+"seeds_rice");
     }
 
     @Override

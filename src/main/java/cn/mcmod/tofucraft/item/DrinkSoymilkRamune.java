@@ -28,7 +28,7 @@ public class DrinkSoymilkRamune extends ItemFood {
 	public DrinkSoymilkRamune(String name,int amounts,float saturations, PotionEffect[] effects) {
 		super(amounts, saturations, false);
 
-		this.setUnlocalizedName(TofuMain.MODID+"."+name);
+		this.setTranslationKey(TofuMain.MODID+"."+name);
 		this.setAlwaysEdible();
 		this.setMaxStackSize(1);
 		this.effect=effects!=null&&effects.length>0?effects:null;

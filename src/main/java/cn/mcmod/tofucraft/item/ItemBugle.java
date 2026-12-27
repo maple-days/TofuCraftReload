@@ -15,7 +15,7 @@ public class ItemBugle extends Item {
 
     public ItemBugle() {
         super();
-        this.setUnlocalizedName(TofuMain.MODID + "." + "bugle");
+        this.setTranslationKey(TofuMain.MODID + "." + "bugle");
     }
 
     @Override

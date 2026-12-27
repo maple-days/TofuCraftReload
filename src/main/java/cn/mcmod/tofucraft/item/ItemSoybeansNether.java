@@ -18,7 +18,7 @@ import net.minecraftforge.common.IPlantable;
 
 public class ItemSoybeansNether extends Item implements IPlantable {
     public ItemSoybeansNether(){
-        this.setUnlocalizedName(TofuMain.MODID+"."+"seeds_soybeans_hell");
+        this.setTranslationKey(TofuMain.MODID+"."+"seeds_soybeans_hell");
     }
     @Override
     public EnumActionResult onItemUse(EntityPlayer playerIn, World worldIn, BlockPos pos, EnumHand hand, EnumFacing side, float hitX, float hitY, float hitZ)

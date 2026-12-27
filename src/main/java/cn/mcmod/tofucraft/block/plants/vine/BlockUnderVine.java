@@ -175,7 +175,7 @@ public abstract class BlockUnderVine extends Block implements net.minecraftforge
     }
 
     @SideOnly(Side.CLIENT)
-    public BlockRenderLayer getBlockLayer() {
+    public BlockRenderLayer getRenderLayer() {
         return BlockRenderLayer.CUTOUT;
     }
 

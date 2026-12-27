@@ -15,7 +15,7 @@ import net.minecraft.world.World;
 public class ItemKoujiBase extends Item {
 	
 	public ItemKoujiBase() {
-		setUnlocalizedName(TofuMain.MODID+"."+"koujibase");
+		setTranslationKey(TofuMain.MODID+"."+"koujibase");
 		setMaxStackSize(1);
 	}
 	@Override

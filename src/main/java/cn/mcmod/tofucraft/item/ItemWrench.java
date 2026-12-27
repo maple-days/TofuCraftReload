@@ -8,6 +8,6 @@ public class ItemWrench extends Item {
     public ItemWrench(){
         setCreativeTab(CommonProxy.tab);
         setMaxStackSize(1);
-        setUnlocalizedName(TofuMain.MODID+"."+"wrench");
+        setTranslationKey(TofuMain.MODID+"."+"wrench");
     }
 }

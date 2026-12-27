@@ -170,7 +170,7 @@ public class BlockTofuYuba extends BlockUnderVine implements net.minecraftforge.
     }
 
     @SideOnly(Side.CLIENT)
-    public BlockRenderLayer getBlockLayer() {
+    public BlockRenderLayer getRenderLayer() {
         return BlockRenderLayer.CUTOUT;
     }
 

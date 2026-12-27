@@ -23,7 +23,7 @@ public class ItemFukumame extends Item {
     public ItemFukumame() {
         this.maxStackSize = 1;
         this.setMaxDamage(64);
-        this.setUnlocalizedName(TofuMain.MODID + "." + "fukumame");
+        this.setTranslationKey(TofuMain.MODID + "." + "fukumame");
         BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.putObject(this, new DispenserBehaviorFukumame());
         this.addPropertyOverride(new ResourceLocation("empty"), new IItemPropertyGetter() {
 
@@ -108,13 +108,13 @@ public class ItemFukumame extends Item {
 
             EnumFacing enumfacing = source.getBlockState().getValue(BlockDispenser.FACING); // getFacing
             World world = source.getWorld();
-            double d0 = source.getX() + (double) ((float) enumfacing.getFrontOffsetX() * 1.125F);
-            double d1 = source.getY() + (double) ((float) enumfacing.getFrontOffsetY() * 1.125F);
-            double d2 = source.getZ() + (double) ((float) enumfacing.getFrontOffsetZ() * 1.125F);
+            double d0 = source.getX() + (double) ((float) enumfacing.getXOffset() * 1.125F);
+            double d1 = source.getY() + (double) ((float) enumfacing.getYOffset() * 1.125F);
+            double d2 = source.getZ() + (double) ((float) enumfacing.getZOffset() * 1.125F);
 
             for (int i = 0; i < 8; i++) {
                 EntityFukumame fukumame = new EntityFukumame(world, d0, d1, d2);
-                fukumame.shoot(enumfacing.getFrontOffsetX(), (enumfacing.getFrontOffsetY()), enumfacing.getFrontOffsetZ(), this.getProjectileVelocity(), this.getProjectileInaccuracy());
+                fukumame.shoot(enumfacing.getXOffset(), (enumfacing.getYOffset()), enumfacing.getZOffset(), this.getProjectileVelocity(), this.getProjectileInaccuracy());
 
                 applyEffect(fukumame, stack);
 

@@ -7,6 +7,6 @@ import net.minecraft.item.ItemPickaxe;
 public class ItemPickaxeBasic extends ItemPickaxe {
     public ItemPickaxeBasic(Item.ToolMaterial material, String name) {
         super(material);
-        this.setUnlocalizedName(TofuMain.MODID+"."+name);
+        this.setTranslationKey(TofuMain.MODID+"."+name);
     }
 }

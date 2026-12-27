@@ -20,7 +20,7 @@ public class ItemArmorBase extends ItemArmor {
     private String armorTextureFile;
     public ItemArmorBase(ArmorMaterial materialIn, EntityEquipmentSlot equipmentSlotIn, String name) {
         super(materialIn, 0, equipmentSlotIn);
-        this.setUnlocalizedName(TofuMain.MODID+"."+name);
+        this.setTranslationKey(TofuMain.MODID+"."+name);
     }
 
     public ItemArmorBase setArmorTexture(String file)

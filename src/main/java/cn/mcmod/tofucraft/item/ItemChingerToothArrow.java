@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 public class ItemChingerToothArrow extends ItemArrow {
     public ItemChingerToothArrow() {
         super();
-        this.setUnlocalizedName(TofuMain.MODID + "." + "tofuchinger_tootharrow");
+        this.setTranslationKey(TofuMain.MODID + "." + "tofuchinger_tootharrow");
     }
 
     public EntityArrow createArrow(World worldIn, ItemStack stack, EntityLivingBase shooter) {

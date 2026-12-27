@@ -43,7 +43,7 @@ public class DiamondTofuToolHandler {
         float f6 = f3 * f4;
         float f7 = f2 * f4;
         double d3 = playerIn.getEntityAttribute(EntityPlayer.REACH_DISTANCE).getAttributeValue();
-        Vec3d vec3d1 = vec3d.addVector((double) f6 * d3, (double) f5 * d3, (double) f7 * d3);
+        Vec3d vec3d1 = vec3d.add((double) f6 * d3, (double) f5 * d3, (double) f7 * d3);
         return worldIn.rayTraceBlocks(vec3d, vec3d1, useLiquids, !useLiquids, false);
     }
 
@@ -176,7 +176,7 @@ public class DiamondTofuToolHandler {
         if (player.capabilities.isCreativeMode) {
             block.onBlockHarvested(world, pos, state, player);
             if (block.removedByPlayer(state, world, pos, player, false)) {
-                block.onBlockDestroyedByPlayer(world, pos, state);
+                block.onPlayerDestroy(world, pos, state);
             }
             // send update to client
             if (!world.isRemote) {
@@ -211,7 +211,7 @@ public class DiamondTofuToolHandler {
 
             TileEntity tileEntity = world.getTileEntity(pos);
             if (block.removedByPlayer(state, world, pos, player, true)) {
-                block.onBlockDestroyedByPlayer(world, pos, state);
+                block.onPlayerDestroy(world, pos, state);
                 block.harvestBlock(world, player, pos, state, tileEntity, stack);
                 block.dropXpOnBlockBreak(world, pos, xp);
             }
@@ -223,7 +223,7 @@ public class DiamondTofuToolHandler {
         else {
             world.playBroadcastSound(2001, pos, Block.getStateId(state));
             if (block.removedByPlayer(state, world, pos, player, true)) {
-                block.onBlockDestroyedByPlayer(world, pos, state);
+                block.onPlayerDestroy(world, pos, state);
             }
             stack.onBlockDestroyed(world, state, pos, player);
 

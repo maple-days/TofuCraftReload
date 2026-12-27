@@ -16,7 +16,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class ItemTofuStick extends Item {
     public ItemTofuStick(){
-        this.setUnlocalizedName(TofuMain.MODID+"."+"tofustick");
+        this.setTranslationKey(TofuMain.MODID+"."+"tofustick");
     }
 
     @Override

@@ -11,7 +11,7 @@ public class ItemDefattingPotion extends Item {
 	public ItemDefattingPotion() {
 		setContainerItem(this);
 		setMaxStackSize(1);
-		setUnlocalizedName(TofuMain.MODID+"."+"defattingpotion");
+		setTranslationKey(TofuMain.MODID+"."+"defattingpotion");
 	}
     public EnumRarity getRarity(ItemStack stack) {
         return EnumRarity.RARE;

@@ -112,7 +112,7 @@ public class ContainerSaltFurnace extends Container {
         // 4-30: Player inventory
         // 31-39: Hot bar in the player inventory
 
-        ItemStack itemStack = null;
+        ItemStack itemStack = ItemStack.EMPTY;
         Slot slot = (Slot)this.inventorySlots.get(index);
 
         if (slot != null && slot.getHasStack())

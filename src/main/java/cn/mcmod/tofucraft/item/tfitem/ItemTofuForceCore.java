@@ -26,7 +26,7 @@ public class ItemTofuForceCore extends ItemTofuEnergyContained {
         super();
         this.setMaxStackSize(1);
         this.setMaxDamage(360);
-        this.setUnlocalizedName(TofuMain.MODID + "." + "tofuforce_core");
+        this.setTranslationKey(TofuMain.MODID + "." + "tofuforce_core");
         this.addPropertyOverride(new ResourceLocation("broken"), new IItemPropertyGetter() {
             @SideOnly(Side.CLIENT)
             public float apply(ItemStack stack, @Nullable World worldIn, @Nullable EntityLivingBase entityIn) {

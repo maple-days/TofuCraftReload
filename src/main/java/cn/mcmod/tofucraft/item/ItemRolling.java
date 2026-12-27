@@ -6,7 +6,7 @@ import net.minecraft.item.ItemStack;
 
 public class ItemRolling extends Item {
 	public ItemRolling() {
-		setUnlocalizedName(TofuMain.MODID+"."+"rollingpin");
+		setTranslationKey(TofuMain.MODID+"."+"rollingpin");
 		setMaxDamage(60);
 		setMaxStackSize(1);
 	}

@@ -49,7 +49,7 @@ public class EntityTofuSlime extends EntitySlime {
 
     public static boolean isSpawnChunk(World world, double x, double z) {
         BlockPos blockpos = new BlockPos(MathHelper.floor(x), 0, MathHelper.floor(z));
-        Chunk var1 = world.getChunkFromBlockCoords(blockpos);
+        Chunk var1 = world.getChunk(blockpos);
         return var1.getRandomWithSeed(987234911L).nextInt(8) == 0;
     }
     

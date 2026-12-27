@@ -18,7 +18,7 @@ import net.minecraft.world.World;
 public class ItemNigari extends Item {
 	public ItemNigari() {
 		super();
-		this.setUnlocalizedName(TofuMain.MODID + "." + "nigari");
+		this.setTranslationKey(TofuMain.MODID + "." + "nigari");
 		this.setContainerItem(Items.GLASS_BOTTLE);
 	}
 

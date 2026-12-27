@@ -1,0 +1,155 @@
+# TofuCraftReload
+
+> 本文件是该仓库的说明文档：正文在这里，README.md 只保留统一开头与指向这里的链接。
+
+[maple-days/TofuCraftReload](https://github.com/maple-days/TofuCraftReload) 是
+[0999312/TofuCraftReload](https://github.com/0999312/TofuCraftReload) 的 fork，服务于《打脸日常》整合包（MapleDays）。
+上游是 Minecraft 1.12.2 的豆腐工艺（TofuCraft）重制版。
+
+本 fork 目前只做了三类改动：把构建迁到 **Cleanroom ForgeDevEnv**、适配新 MCP 映射的方法名、修复盐炉崩溃；
+其余游戏逻辑保持上游原样。
+
+## 豆腐工艺是什么
+
+TofuCraftReload 围绕豆腐和豆制品展开：
+
+- 拔草可以找到大豆种子，像小麦、胡萝卜一样种植和收获。
+- 制作盐炉得到盐，再做豆腐；模组里还有研磨、压榨、油炸、聚合等机器。
+- 有各种豆腐食物和豆腐工具，还有一个独立的豆腐世界与豆腐 Boss。
+- 支持 CraftTweaker；`ct_example/000000.zs` 里有机器配方的 ZenScript 示例。
+
+原上游 README 提示模组仍在开发中，游玩时注意备份存档。
+
+## 修复：盐炉界面 Shift 点击崩溃
+
+**症状**：打开盐炉（`cn.mcmod.tofucraft.gui.GuiSaltFurnace`）后，按住 Shift 点击空槽位，客户端崩溃：
+
+```
+java.lang.NullPointerException: Cannot invoke "net.minecraft.item.ItemStack.func_190926_b()" because "itemstack7" is null
+    at net.minecraft.inventory.Container.slotClick(Container.java:255)
+    at net.minecraft.client.multiplayer.PlayerControllerMP.windowClick(PlayerControllerMP.java:593)
+```
+
+**根因**：原版 `Container.slotClick` 的 Shift 点击（`QUICK_MOVE`）分支会把 `transferStackInSlot(...)` 的返回值立刻拿去调用 `isEmpty()`，
+原版约定这个返回值不能是 `null`（默认实现返回 `ItemStack.EMPTY`）。
+但 `src/main/java/cn/mcmod/tofucraft/inventory/ContainerSaltFurnace.java:115` 原来写的是：
+
+```java
+ItemStack itemStack = null;
+```
+
+空槽（或 `slot == null`）时不会进入 `if (slot != null && slot.getHasStack())`，最后在第 182 行直接把 `null` 返回，
+于是原版调用 `itemstack7.isEmpty()` 时空指针。非空槽时才有 `itemStack = itemStack1.copy()`，所以只有 Shift 点击空槽会触发。
+
+**修法**：把初始值改为 `ItemStack.EMPTY`：
+
+```java
+ItemStack itemStack = ItemStack.EMPTY;
+```
+
+其它 7 个豆腐机器容器的同类方法本来就用 `ItemStack.EMPTY`，没有跟着改。
+
+**验证**：`gradlew.bat build` 已真实编译通过；用 `javap` 看 `build/libs/TofuCraftReload-<mod_version>.jar` 里的
+`ContainerSaltFurnace.func_82846_b`，开头和所有早退分支都返回 `ItemStack.EMPTY`（`field_190927_a`）。
+本次没有启动客户端做游戏内复测。
+
+## 构建（Cleanroom ForgeDevEnv）
+
+构建已按 [CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv) 模板替换掉旧的 ForgeGradle 2.3 + Gradle 4.8.1：
+
+| 项 | 值 |
+|---|---|
+| Gradle | 9.7.0（wrapper） |
+| 构建插件 | RetroFuturaGradle 2.0.3 |
+| Minecraft | 1.12.2 |
+| Forge | 14.23.5.2847 |
+| MCP 映射 | `stable_39` |
+| 编译用 Java | 8（Gradle toolchain，Azul，可由 foojay 自动下载） |
+| 启动 Gradle 的 Java | 25 |
+
+注意：**是 Java 25 启动 Gradle，不是用 Java 8 启动这个 wrapper**；编译任务再由 toolchain 使用 Java 8。
+
+Windows 下：
+
+```bat
+set "JAVA_HOME=C:\Program Files\Java\azul-25.0.2"
+gradlew.bat build
+```
+
+PowerShell 下：
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Java\azul-25.0.2'
+.\gradlew.bat build
+```
+
+- 产物在 `build/libs/`：
+  - `TofuCraftReload-<mod_version>.jar`：**安装/发布用这个**，已 reobf；
+  - `TofuCraftReload-<mod_version>-dev.jar`：开发环境用，不要发给玩家；
+  - `TofuCraftReload-<mod_version>-sources.jar`：源码包。
+- 文件名里的 `TofuCraftReload` 来自 `gradle.properties` 的 `archive_name`，不是从 `mod_id` 推导出来的；
+  `mod_id = tofucraft` 仍只用于注册名，不要为了让文件名好看去改它。
+- 用 `./gradlew build`（或 `gradlew.bat build`）即可；其它 IDE/运行任务由 ForgeDevEnv 提供，例如 `runClient`、`runServer`。
+- 如果改了 `build.gradle` 或 `gradle/scripts/*`，回到 IDEA 后要重新同步 Gradle 工程。
+- 旧的 `build.bat`、`build_debug.bat`、`eclipse.bat`、`init.bat`、`build - 副本.bat` 是 ForgeGradle 2.3 时代的脚本，已删除；不要照抄旧文档里的命令。
+
+### 构建文件
+
+- `build.gradle`、`settings.gradle`、`gradlew`、`gradlew.bat`、`gradle/wrapper/*`、`gradle/scripts/*` 来自 CleanroomMC/ForgeDevEnv 模板。
+- 本项目在 `build.gradle` 中只把 `archivesName` 改成 `propertyString('archive_name')`；项目依赖写在 `gradle/scripts/dependencies.gradle` 末尾。
+- `use_mixins = false` 且 `mixin_configs =`（空）。本仓库没有 mixin 配置，不要让模板的默认值把不存在的 `MixinConfigs` 写进清单。
+- `use_tags = true`，`tag_class_name = ${root_package}.Tags`，生成 `cn.mcmod.tofucraft.Tags`。
+  `TofuMain.VERSION` 现在引用 `Tags.VERSION`；上游原来的 `"@version@"` 占位文本已被移除。
+- `mcmod.info` 与 `pack.mcmeta` 使用模板占位符，版本由 `gradle.properties` 的 `mod_version` 注入。
+
+### MCP 映射迁移
+
+旧构建用 `snapshot_20171003`，ForgeDevEnv 默认用 `stable_39`。`stable_39` 改过的 MCP 名字已在 `src/main/java` 里同步（共 54 个 Java 文件，只有改名，没有改逻辑）：
+
+| 旧名 | `stable_39` 名 |
+|---|---|
+| `setUnlocalizedName` | `setTranslationKey` |
+| `EnumFacing.getFront` | `EnumFacing.byIndex` |
+| `EnumFacing.getHorizontal` | `EnumFacing.byHorizontalIndex` |
+| `EnumFacing.getFrontOffsetX/Y/Z` | `EnumFacing.getXOffset/YOffset/ZOffset` |
+| `World.getChunkFromBlockCoords` | `World.getChunk` |
+| `Block.onBlockDestroyedByPlayer` | `Block.onPlayerDestroy` |
+| `Vec3d.addVector` | `Vec3d.add` |
+| `Block.getBlockLayer` | `Block.getRenderLayer` |
+| `Block.onEntityCollidedWithBlock` | `Block.onEntityCollision` |
+| `CreativeTabs.getTabIconItem` | `CreativeTabs.createIcon` |
+
+### 依赖
+
+`gradle/scripts/dependencies.gradle` 里保留了上游的集成依赖：
+
+- JEI `4.14.3.238`：API 是 `compileOnly`，完整 jar 是 `runtimeOnly`；来自 BlameJared Maven。
+- Tinkers' Construct `1.12.2-2.12.0.157`：来自 Progwml6 Maven。
+- Mantle `1.12-1.3.3.55`：`curse.maven:mantle-74924:2713386`，走模板已有的 CleanroomMC CurseMaven 仓库。
+- CraftTweaker `1.12-4.1.20.718`：来自 BlameJared Maven，POM 会带出 API 与 ZenScript。
+- `libs/MMLib-1.5.0-deobf.jar`：`TofuMain` 声明 `required-after:mm_lib@[1.5.0,)`，作为 `implementation`。
+- `libs/SlashBlade-mc1.12-r28-deobf.jar`：可选兼容，作为 `compileOnly`。
+- `libs/TerraFirmaCraft-MC1.12.2-1.0.6.133-deobf.jar` 是上游随仓库带的文件；当前源码没有直接引用 TFC API，Gradle 没有把它加入 classpath。
+
+旧的 `jei-integration` 依赖在源码里没有引用，迁移时没有保留。
+
+## 目录速览
+
+- `src/main/java/cn/mcmod/tofucraft/`：主代码；`compat/` 下是 Tinkers、JEI、CraftTweaker、SlashBlade、TFC 的兼容层。
+- `src/main/resources/`：`mcmod.info`、`pack.mcmeta`、`assets/`。
+- `ct_example/000000.zs`：CraftTweaker 机器配方示例，不是模组运行必需的脚本。
+- `libs/`：仓库自带的 deobf 编译依赖（见上）。
+- `gradle/scripts/`：ForgeDevEnv 的 Gradle 脚本；新增依赖优先放在 `dependencies.gradle`。
+
+## 版本与发布
+
+- 当前版本只看 `gradle.properties` 的 `mod_version`，不要在代码、资源、文档里抄当前数字。
+- 版本号必须是严格 SemVer（`MAJOR.MINOR.PATCH`，可带预发布/构建元数据）。上游原来的四段式版本号已不再使用，fork 的基线已整理为三段式。
+- 版本只在发版时递增；已发布的版本号绝不复用。tag 用小写 `v` + 完整版本号，打在发布提交上。
+- 产物名由 `archive_name` 决定；改 `archive_name` / `mod_id` 时按工作区根 `AGENTS.md` 的改名检查表处理。
+
+## 来源与致谢
+
+- 上游：[0999312/TofuCraftReload](https://github.com/0999312/TofuCraftReload)（MIT，Copyright (c) 2019 0999312，见 [LICENSE](LICENSE)）。
+- 原模组作者/贡献者：`bagu_chan`、`0999312` 及上游贡献者；fork 由 MFn233（maple-days）维护。
+- 构建模板：[CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv)（MIT）。详见 [LICENSE](LICENSE)。

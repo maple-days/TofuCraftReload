@@ -59,7 +59,7 @@ public class ItemLoader {
     ).setFastEat();
     public static ItemFood tofu_hell = (ItemFood) new ItemFood(2, 0.2f, false)
             .setPotionEffect(new PotionEffect(Potion.getPotionById(12), 30, 0), 1.0F)
-            .setUnlocalizedName(TofuMain.MODID + "." + "tofuhell");
+            .setTranslationKey(TofuMain.MODID + "." + "tofuhell");
     public static ItemBase tofu_material = new ItemBase(TofuMain.MODID,"tofu_material", 64,
     		"tofumetal",
             "tofudiamond",
@@ -137,7 +137,7 @@ public class ItemLoader {
     public static Item RollingPin = new ItemRolling();
     public static ItemFood zundaMochi = (ItemFood) new ItemFood(3, 0.8f, false)
             .setPotionEffect(new PotionEffect(MobEffects.REGENERATION, 20, 2), 1.0F)
-            .setUnlocalizedName(TofuMain.MODID + "." + "zundamochi");
+            .setTranslationKey(TofuMain.MODID + "." + "zundamochi");
     public static ItemFoodBase tsuyuBowl = new ItemFoodContain(TofuMain.MODID,"tsuyuBowl_glass", 64,
     		new FoodInfo[]{
     				new FoodInfo("tsuyubowl_glass", 2, 0.1F, false, 4F, 0, 1f, 2f, 0, 1f, 0, 0, -1)
@@ -326,7 +326,7 @@ public class ItemLoader {
                     new PotionEffect(ForgeRegistries.POTIONS.getValue(new ResourceLocation("minecraft", "night_vision")), 600, 0),
             }
     );
-    public static Item tofu_slime_radar = new ItemTofuSlimeRadar().setUnlocalizedName(TofuMain.MODID + "." + "tofuradar");
+    public static Item tofu_slime_radar = new ItemTofuSlimeRadar().setTranslationKey(TofuMain.MODID + "." + "tofuradar");
     public static Item anninApple = new ItemAnninApple();
 
     public static ItemTofuForceCore tofuforce_core = new ItemTofuForceCore();
@@ -356,7 +356,7 @@ public class ItemLoader {
         register(soybeans);
         register(soybeansHell);
         register(fukumame);
-        register(rice.setUnlocalizedName(TofuMain.MODID + "." + "rice"));
+        register(rice.setTranslationKey(TofuMain.MODID + "." + "rice"));
         register(riceseed);
         register(defatting_potion);
         register(sauce_bottle);
@@ -364,7 +364,7 @@ public class ItemLoader {
 
         register(soymilk_drink);
         register(soymilk_ramune);
-        register(mineral_soymilk.setUnlocalizedName(TofuMain.MODID + "." + "mineral_soymilk"));
+        register(mineral_soymilk.setTranslationKey(TofuMain.MODID + "." + "mineral_soymilk"));
         register(tofustick);
         register(bugle);
         register(tofuhoe);
@@ -378,7 +378,7 @@ public class ItemLoader {
         register(metalTofuSword);
         register(diamondTofuSword);
 
-        register(zundaruby.setUnlocalizedName(TofuMain.MODID + "." + "zundaruby"));
+        register(zundaruby.setTranslationKey(TofuMain.MODID + "." + "zundaruby"));
 
         register(kinuTofuPickaxe);
         register(momenTofuPickaxe);
@@ -427,20 +427,20 @@ public class ItemLoader {
         register(tofucore);
         register(tofuforce_sword);
 
-        register(tofuishi_shield.setUnlocalizedName(TofuMain.MODID + "." + "tofuishi_shield"));
-        register(tofumetal_shield.setUnlocalizedName(TofuMain.MODID + "." + "tofumetal_shield"));
+        register(tofuishi_shield.setTranslationKey(TofuMain.MODID + "." + "tofuishi_shield"));
+        register(tofumetal_shield.setTranslationKey(TofuMain.MODID + "." + "tofumetal_shield"));
 //        register(fulintlock);
 
         register(zundaBow);
-        register(zundaArrow.setUnlocalizedName(TofuMain.MODID + "." + "zundaarrow"));
+        register(zundaArrow.setTranslationKey(TofuMain.MODID + "." + "zundaarrow"));
 
-        register(TOFUKINU_DOOR.setUnlocalizedName(TofuMain.MODID + "." + "tofudoor_kinu"));
-        register(TOFUMOMEN_DOOR.setUnlocalizedName(TofuMain.MODID + "." + "tofudoor_momen"));
-        register(TOFUISHI_DOOR.setUnlocalizedName(TofuMain.MODID + "." + "tofudoor_ishi"));
-        register(TOFUMETAL_DOOR.setUnlocalizedName(TofuMain.MODID + "." + "tofudoor_metal"));
+        register(TOFUKINU_DOOR.setTranslationKey(TofuMain.MODID + "." + "tofudoor_kinu"));
+        register(TOFUMOMEN_DOOR.setTranslationKey(TofuMain.MODID + "." + "tofudoor_momen"));
+        register(TOFUISHI_DOOR.setTranslationKey(TofuMain.MODID + "." + "tofudoor_ishi"));
+        register(TOFUMETAL_DOOR.setTranslationKey(TofuMain.MODID + "." + "tofudoor_metal"));
 
-        register(tofuchinger_tooth.setUnlocalizedName(TofuMain.MODID + "." + "tofuchinger_tooth"));
-        register(tofuchinger_tootharrow.setUnlocalizedName(TofuMain.MODID + "." + "tofuchinger_tootharrow"));
+        register(tofuchinger_tooth.setTranslationKey(TofuMain.MODID + "." + "tofuchinger_tooth"));
+        register(tofuchinger_tootharrow.setTranslationKey(TofuMain.MODID + "." + "tofuchinger_tootharrow"));
 
         tofuItemRegister(TofuType.kinu, new ItemStack(tofu_food));
         tofuItemRegister(TofuType.momen, new ItemStack(tofu_food, 1, 1));

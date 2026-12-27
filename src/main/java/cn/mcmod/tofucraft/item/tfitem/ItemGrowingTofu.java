@@ -24,7 +24,7 @@ public class ItemGrowingTofu extends ItemTofuEnergyContained {
 
     public ItemGrowingTofu() {
         setMaxStackSize(1);
-        setUnlocalizedName(TofuMain.MODID + "." + "growing_tofu");
+        setTranslationKey(TofuMain.MODID + "." + "growing_tofu");
         setMaxDamage(6);
     }
 

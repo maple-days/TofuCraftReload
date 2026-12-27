@@ -374,7 +374,7 @@ public class BlockTofuPortal extends Block {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public BlockRenderLayer getBlockLayer() {
+    public BlockRenderLayer getRenderLayer() {
 
         return BlockRenderLayer.TRANSLUCENT;
 
@@ -386,7 +386,7 @@ public class BlockTofuPortal extends Block {
      */
 
     @Override
-    public void onEntityCollidedWithBlock(World worldIn, BlockPos pos, IBlockState state, Entity entityIn) {
+    public void onEntityCollision(World worldIn, BlockPos pos, IBlockState state, Entity entityIn) {
 
         if (!entityIn.isRiding() && !entityIn.isBeingRidden() && entityIn.isNonBoss()) {
             MinecraftServer server = worldIn.getMinecraftServer();
