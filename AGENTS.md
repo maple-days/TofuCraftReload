@@ -195,6 +195,10 @@ return new ActionResult<ItemStack>(EnumActionResult.PASS, playerIn.getHeldItem(h
 语言键用 `jei.tofucraft.category.*` / `jei.tofucraft.*`，
 en_us / zh_cn / ja_jp / zh_tw 各 29 条。`gradlew build` 通过；尚未启动客户端检查实际排版。
 
+同一未发布版本里，豆腐喇叭的配方 `recipes/bugle.json` 改为：
+第一行空、第二行左铁中豆腐宝石、第三行铁铁铁；铁仍是 4 个 `ingotIron`，豆腐宝石用
+`tofucraft:material` 的 metadata 18（豆腐矿掉落物）。
+
 ## 构建（Cleanroom ForgeDevEnv）
 
 构建已按 [CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv) 模板替换掉旧的 ForgeGradle 2.3 + Gradle 4.8.1：

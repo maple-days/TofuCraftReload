@@ -1,13 +1,18 @@
 {
   "type": "forge:ore_shaped",
   "pattern": [
-    "#  ",
-    "###"
+    "   ",
+    "IG ",
+    "III"
   ],
   "key": {
-    "#": {
+    "I": {
       "type": "forge:ore_dict",
       "ore": "ingotIron"
+    },
+    "G": {
+      "item": "tofucraft:material",
+      "data": 18
     }
   },
   "result": {
