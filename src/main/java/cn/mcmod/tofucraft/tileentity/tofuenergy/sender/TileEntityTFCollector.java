@@ -3,6 +3,8 @@ package cn.mcmod.tofucraft.tileentity.tofuenergy.sender;
 import cn.mcmod.tofucraft.api.recipes.TofuCatalystMap;
 import cn.mcmod.tofucraft.base.tileentity.TileEntitySenderBaseInvenotried;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 
 public class TileEntityTFCollector extends TileEntitySenderBaseInvenotried {
 
@@ -41,6 +43,11 @@ public class TileEntityTFCollector extends TileEntitySenderBaseInvenotried {
 
     @Override
     public String getName() {
-        return null;
+        return "tile.tofucraft.tfcollector.name";
+    }
+
+    @Override
+    public ITextComponent getDisplayName() {
+        return new TextComponentTranslation(getName());
     }
 }

@@ -134,7 +134,7 @@ public class BlockTofuLeaves extends BlockLeaves {
 
     @Override
     public BlockPlanks.EnumType getWoodType(int meta) {
-        return null;
+        return BlockPlanks.EnumType.OAK;
     }
 
     @Override

@@ -6,7 +6,7 @@
 [0999312/TofuCraftReload](https://github.com/0999312/TofuCraftReload) 的 fork，服务于《打脸日常》整合包（MapleDays）。
 上游是 Minecraft 1.12.2 的豆腐工艺（TofuCraft）重制版。
 
-本 fork 目前只做了三类改动：把构建迁到 **Cleanroom ForgeDevEnv**、适配新 MCP 映射的方法名、修复盐炉崩溃；
+本 fork 目前的改动是：把构建迁到 **Cleanroom ForgeDevEnv**、适配新 MCP 映射的方法名、修复盐炉崩溃及其他错误 null；
 其余游戏逻辑保持上游原样。
 
 ## 豆腐工艺是什么
@@ -52,6 +52,25 @@ ItemStack itemStack = ItemStack.EMPTY;
 **验证**：`gradlew.bat build` 已真实编译通过；用 `javap` 看 `build/libs/TofuCraftReload-<mod_version>.jar` 里的
 `ContainerSaltFurnace.func_82846_b`，开头和所有早退分支都返回 `ItemStack.EMPTY`（`field_190927_a`）。
 本次没有启动客户端做游戏内复测。
+
+## 其他错误 null 的排查与修复
+
+之后又用 SpotBugs 4.8.6（`-effort:max -high`）扫了 `build/classes/java/main`，并逐条人工核对：
+
+- `BlockTofuDoor.getItemDropped`：门的上半格原来返回 `null`。原版 `BlockDoor` 对上半格返回 `Items.AIR`，
+  而 `Block.getDrops` 只跳过 `Items.AIR`，`null` 会进入 `new ItemStack(null, ...)`。现改为 `Items.AIR`。
+- `BlockApricotLeaves.getWoodType` / `BlockTofuLeaves.getWoodType`：`BlockLeaves` 的这个抽象方法按非空契约使用，
+  原来返回 `null` 会让调用方（如外部模组的树叶着色/Tooltip）NPE。两者统一返回 `BlockPlanks.EnumType.OAK` 作为无害的默认树木类型；
+  本模组自己的掉落与拾取逻辑本来就已覆写，不依赖该返回值。
+- `TileEntityTFCollector.getName()`：原来返回 `null`，违反 `IInventory` / `IWorldNameable` 的名称契约。
+  现返回已有的翻译键 `tile.tofucraft.tfcollector.name`，并补了 `getDisplayName()`（`TileEntity.getDisplayName()` 的默认值本身就是 `null`，
+  只改 `getName()` 还不够）。
+- `TileEntitySaltFurnace.canDrain(Fluid)`：原来直接对 `nigariTank.getFluid()` 取 `getUnlocalizedName()`，空罐会 NPE；
+  而且用 `==` 比较 String 也不可靠。现先判空并比较 `Fluid` 实例（与 `FluidStack.isFluidEqual` 判流体的方式一致）。
+
+SpotBugs 剩余的两条 high 级别 NP 提示是 `BiomeProviderTofu.getBiome(BlockPos)` 传 `null` 默认 Biome，以及
+`ChunkProviderTofu.recreateStructures` 给 `MapGenBase.generate` 传 `null` ChunkPrimer；两处都与原版 1.12.2 的写法一致，
+不是本模组引入的问题，没有改。
 
 ## 构建（Cleanroom ForgeDevEnv）
 

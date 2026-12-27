@@ -626,7 +626,8 @@ public class TileEntitySaltFurnace extends TileEntityLockable implements ITickab
     }
 
     public boolean canDrain(Fluid fluid) {
-        return nigariTank.getFluid().getUnlocalizedName() == fluid.getUnlocalizedName();
+        FluidStack stored = nigariTank.getFluid();
+        return stored != null && fluid != null && stored.getFluid() == fluid;
     }
 
     protected void sendTankChangeToClients() {
