@@ -11,6 +11,7 @@ import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeCategory;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 
 /**
  * Displays the entries of TofuEnergyMap as a JEI recipe list.
@@ -25,7 +26,8 @@ public class CategoryTfFuel implements IRecipeCategory<TfFuelRecipe> {
     private final IDrawable slotDrawable;
 
     public CategoryTfFuel(IGuiHelper helper) {
-        this.background = helper.createBlankDrawable(WIDTH, HEIGHT);
+        this.background = helper.createDrawable(
+                new ResourceLocation(TofuMain.MODID + ":textures/gui/jei_tf_fuel.png"), 0, 0, WIDTH, HEIGHT);
         this.icon = helper.createDrawableIngredient(new ItemStack(BlockLoader.TOFUSTORAGEMACHINE));
         this.slotDrawable = helper.getSlotDrawable();
     }

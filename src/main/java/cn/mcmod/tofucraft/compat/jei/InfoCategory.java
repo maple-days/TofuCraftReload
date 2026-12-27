@@ -9,6 +9,7 @@ import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeCategory;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 
 /**
  * Small text-oriented JEI category used for recipes that are not handled by a
@@ -35,7 +36,8 @@ public class InfoCategory implements IRecipeCategory<InfoRecipe> {
     public InfoCategory(IGuiHelper helper, String uid, ItemStack iconStack) {
         this.uid = uid;
         this.titleKey = "jei.tofucraft.category." + uid.substring("tofucraft.".length());
-        this.background = helper.createBlankDrawable(WIDTH, HEIGHT);
+        this.background = helper.createDrawable(
+                new ResourceLocation(TofuMain.MODID + ":textures/gui/jei_info.png"), 0, 0, WIDTH, HEIGHT);
         this.icon = helper.createDrawableIngredient(iconStack);
         this.slotDrawable = helper.getSlotDrawable();
     }

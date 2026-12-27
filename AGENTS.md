@@ -191,7 +191,8 @@ return new ActionResult<ItemStack>(EnumActionResult.PASS, playerIn.getHeldItem(h
 `getRecipes()` / `getFluidRecipes()` 只读视图（不启用 mixin）。
 
 实现：新增 `InfoRecipe`、`InfoCategory`、`TofuInfoRecipeMaker`、`TfFuelRecipe`、`TfFuelRecipeMaker`、
-`CategoryTfFuel`，并在 `JEICompat` 注册。语言键用 `jei.tofucraft.category.*` / `jei.tofucraft.*`，
+`CategoryTfFuel`，并在 `JEICompat` 注册；新增浅色底板 `textures/gui/jei_info.png`、`jei_tf_fuel.png`。
+语言键用 `jei.tofucraft.category.*` / `jei.tofucraft.*`，
 en_us / zh_cn / ja_jp / zh_tw 各 29 条。`gradlew build` 通过；尚未启动客户端检查实际排版。
 
 ## 构建（Cleanroom ForgeDevEnv）
