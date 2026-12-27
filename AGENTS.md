@@ -72,6 +72,31 @@ SpotBugs 剩余的两条 high 级别 NP 提示是 `BiomeProviderTofu.getBiome(Bl
 `ChunkProviderTofu.recreateStructures` 给 `MapGenBase.generate` 传 `null` ChunkPrimer；两处都与原版 1.12.2 的写法一致，
 不是本模组引入的问题，没有改。
 
+## 修复：高汤配方的未注册物品引用（上游 issue #117）
+
+上游 [issue #117](https://github.com/0999312/TofuCraftReload/issues/117) 报告九个配方引用了未注册的 `tofucraft:dashi`。
+核对当前源码：独立的 `dashi_bottle` 声明已注释（`ItemLoader.java:268`），高汤现在由
+`sauce_bottle` 的 metadata 1 表示（`ItemLoader.java:274-283`），`TofuOreDictLoader.java:35,44` 的 `foodDashi` 也指向
+`sauce_bottle:1`。已有的 `dashi.json` 产物、`tofu_food_6.json`、`tofu_food_9.json`、`tsuyubowl_glass_0.json` 都已改用这个表示。
+
+因此把九个配方里的
+
+```json
+{ "item": "tofucraft:dashi", "data": 32767 }
+```
+
+改成
+
+```json
+{ "item": "tofucraft:sauce_bottle", "data": 1 }
+```
+
+涉及：`foodset_18.json`、`foodset_26.json`、`foodsetcontain_8.json`、`foodsetcontain_9.json`、
+`foodsetcontain_11.json`、`foodsetcontain_11_alt.json`、`foodsetcontain_12.json`、`foodsetcontain_13.json`、
+`foodsetcontain_15.json`（都在 `src/main/resources/assets/tofucraft/recipes/`）。
+
+验证：196 个配方 JSON 全部可解析，`recipes/` 中不再有 `tofucraft:dashi`，`gradlew build` 通过。没有启动游戏实机验证。
+
 ## 构建（Cleanroom ForgeDevEnv）
 
 构建已按 [CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv) 模板替换掉旧的 ForgeGradle 2.3 + Gradle 4.8.1：
