@@ -145,6 +145,25 @@ return new ActionResult<ItemStack>(EnumActionResult.PASS, playerIn.getHeldItem(h
 服务端逻辑没变：只有命中豆浆类流体（`BlockLoader.SOYMILK` / `SOYMILKHELL` / `ZUNDASOYMILK`）才把该方块换成对应的豆腐块；
 生存模式消耗 1 个盐卤并返回玻璃瓶。`gradlew build` 通过，未启动游戏实机验证。
 
+## 修复：天妇罗模型、葱方块模型与 JEI 分类翻译
+
+- `酱汁汉堡肉天妇罗`（FoodInfo 名 `tofuhamburgta`）的模型文件大小写写错了：`ItemRegister` 按
+  `item.getInfo()[i].getName()` 查找 `models/item/<name>.json`，但仓库里的文件叫 `tofuHamburgta.json`。
+  MapleTest 日志里对应的是 `Exception loading model for variant tofucraft:tofuhamburgta#inventory` /
+  `FileNotFoundException: tofucraft:models/item/tofuhamburgta.json`。已把模型改名为小写 `tofuhamburgta.json`
+  （贴图 `textures/items/tofuhamburgta.png` 本来就在）。
+- `葱`的 `blockleek.json` 原来用 Forge 旧式 inline textures（`forge_marker` 的 `defaults` + variants 内 `textures`）同时提供
+  `cross` 和 `builtin/generated`。现改成 1.12.2 的标准显式模型引用：
+  `blockleek.json` 指向新增的 `models/block/blockleek.json`（`parent: block/cross`）、
+  `blockleek_inventory.json`（`parent: item/generated`）；`blockleek_crop.json` 的三个 age 状态改为分别指向
+  `blockleek_crop_0/1/2.json`（`parent: block/crop`）。贴图仍是原来的 `blockleek` / `blockleek_stage1` / `blockleek_stage2`。
+  （此前 latest.log 没有记录 `blockleek` 的模型异常，所以这里是把旧式写法换成显式模型以排除内联贴图路径。）
+- JEI 四个分类的 `getTitle()` 使用 `jei.tofucraft.category.{aggregator,advanced_aggregator,compressor,crusher}`，
+  但所有 lang 文件都没有这几个键。已给 `en_us.lang`、`zh_cn.lang`、`ja_jp.lang`、`zh_tw.lang` 都补上对应翻译
+  （沿用机器名称，例如 `Tofu Aggregator` / `豆腐聚合器`、`Tofu Force Crasher` / `豆腐能粉碎机`）。
+
+`gradlew build` 通过；本轮版本号以 `gradle.properties` 为准。未启动游戏实机验证。
+
 ## 构建（Cleanroom ForgeDevEnv）
 
 构建已按 [CleanroomMC/ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv) 模板替换掉旧的 ForgeGradle 2.3 + Gradle 4.8.1：

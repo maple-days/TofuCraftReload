@@ -552,3 +552,7 @@ tofucraft.wrongPotionId1=[豆腐工藝] §c＊警告＊§r 藥水ID與伺服器�
 tofucraft.wrongPotionId2=請按照下列內容在設定檔中更改設置，否則遊戲將會崩潰。
 tofucraft.wrongPotionId3=I.glowing=%s   I.filling=%s
 
+jei.tofucraft.category.aggregator=豆腐聚合器
+jei.tofucraft.category.advanced_aggregator=高級豆腐聚合器
+jei.tofucraft.category.compressor=豆腐壓縮機
+jei.tofucraft.category.crusher=豆腐能粉碎機

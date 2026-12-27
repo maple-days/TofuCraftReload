@@ -503,3 +503,7 @@ modifier.absorption.desc=§oGood as Nutrition well§r\nTools with this will occa
 item.slashblade.tofucraft.ishikatana.name=Tofu -Ishi-
 item.slashblade.tofucraft.metalkatana.name=Tofu -Metal-
 item.slashblade.tofucraft.diamondkatana.name=Tofu -Diamond-
+jei.tofucraft.category.aggregator=Tofu Aggregator
+jei.tofucraft.category.advanced_aggregator=Advanced Tofu Aggregator
+jei.tofucraft.category.compressor=Tofu Compressor
+jei.tofucraft.category.crusher=Tofu Force Crasher

@@ -499,3 +499,7 @@ tofucraft.radar.result.success=豆腐スライムをこのチャンクで発見�
 tofucraft.radar.result.failed=豆腐スライムはこのチャンクにいないようです
 
 
+jei.tofucraft.category.aggregator=TFアグリゲーター
+jei.tofucraft.category.advanced_aggregator=発展TFアグリゲーター
+jei.tofucraft.category.compressor=TFコンプレッサー
+jei.tofucraft.category.crusher=TFクラッシャー

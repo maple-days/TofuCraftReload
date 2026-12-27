@@ -472,3 +472,7 @@ modifier.absorption.desc=§o营养最重要§r\n使用带有这个强化的工�
 item.slashblade.tofucraft.ishikatana.name=豆腐刀「须磨」
 item.slashblade.tofucraft.metalkatana.name=豆腐刀「朔风」
 item.slashblade.tofucraft.diamondkatana.name=豆腐刀「堇姬」
+jei.tofucraft.category.aggregator=豆腐聚合器
+jei.tofucraft.category.advanced_aggregator=高级豆腐聚合器
+jei.tofucraft.category.compressor=豆腐压缩机
+jei.tofucraft.category.crusher=豆腐能粉碎机
